@@ -1,0 +1,38 @@
+:root {
+  --bg: radial-gradient(circle at 10% 20%, #0f172a, #060a15 55%, #01030a 100%);
+  --glass: lab(64.88% 20.95 -21.51);
+  --accent: #2dd4bf;
+  --accent-2: #ff9f43;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); min-height: 100vh; }
+.navbar { background: rgba(0,0,0,0.4); backdrop-filter: blur(12px); }
+
+.glass { background: var(--glass); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+.card-title { letter-spacing: 0.2px; }
+
+#slotsGrid .card { border: 1px solid rgba(255,255,255,0.06); transition: transform .15s ease, border-color .2s ease; }
+#slotsGrid .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.badge-available { background: rgba(45,212,191,0.14); color: #2dd4bf; }
+.badge-booked { background: rgba(255,159,67,0.16); color: #ffb568; }
+.badge-blocked { background: rgba(239,68,68,0.16); color: #f87171; }
+
+.btn-primary { background: var(--accent); border-color: var(--accent); color: hsl(0, 0%, 100%); }
+.btn-primary:hover { background: #1fb6a6; border-color: #1fb6a6; }
+.btn-warning { background: var(--accent-2); border-color: var(--accent-2); color: hsl(40, 87%, 47%); }
+
+#toast { position: fixed; bottom: 18px; right: 18px; min-width: 240px; z-index: 1055; }
+
+.table-dark { --bs-table-bg: rgba(255,255,255,0.02); }
+
+input, select, .form-control, .form-select { background: rgba(236, 232, 232, 0.04); color: #000000; border-color: #0000001a; }
+.form-control:focus, .form-select:focus { background: rgba(255,255,255,0.06); color: #000000; border-color: var(--accent); box-shadow: 0 0 0 0.1rem rgba(0, 0, 0, 0.2); }
+
+h2, h5, h6 { color: hsl(0, 0%, 100%); }
+p { color: #ffffff; }
+
+@media (max-width: 576px) {
+  #slotForm { width: 100%; }
+  #slotForm input { flex: 1 1 100%; }
+}
