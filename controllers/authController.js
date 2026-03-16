@@ -3,7 +3,8 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
 const buildToken = (user) => {
-  return jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' });
+  const secret = process.env.JWT_SECRET || 'devsecret';
+  return jwt.sign({ id: user._id, role: user.role }, secret, { expiresIn: '7d' });
 };
 
 exports.register = async (req, res) => {

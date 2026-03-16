@@ -6,7 +6,10 @@ const bookingSchema = new mongoose.Schema(
     slot: { type: mongoose.Schema.Types.ObjectId, ref: 'ParkingSlot', required: true },
     startTime: { type: Date, default: Date.now },
     endTime: { type: Date },
-    status: { type: String, enum: ['active', 'cancelled', 'completed'], default: 'active' }
+    status: { type: String, enum: ['active', 'cancelled', 'completed'], default: 'active' },
+    amount: { type: Number, default: 10 },
+    paymentStatus: { type: String, enum: ['unpaid', 'paid'], default: 'unpaid' },
+    paymentMethod: { type: String }
   },
   { timestamps: true }
 );

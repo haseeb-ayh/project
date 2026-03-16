@@ -12,9 +12,9 @@ exports.getAvailable = async (_req, res) => {
 
 exports.createSlot = async (req, res) => {
   try {
-    const { name, level } = req.body;
+    const { name, level, vehicleType, location } = req.body;
     if (!name) return res.status(400).json({ message: 'Name required' });
-    const slot = await ParkingSlot.create({ name, level });
+    const slot = await ParkingSlot.create({ name, level, vehicleType, location });
     res.status(201).json(slot);
   } catch (err) {
     console.error(err);
